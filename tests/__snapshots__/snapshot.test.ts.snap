@@ -1,0 +1,141 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`deterministic snapshots (no network, no LLM, fixed clock) > PROJECT.md, STATE.md, cost bill, dry-run plan and resume brief stay stable for a fixed fixture > PROJECT.md 1`] = `
+"# PROJECT.md — 项目总述
+
+> 由 pstate 自动拼装（确定性，不经模型）。请勿手工编辑本文件；项目目标写在 pstate:goal 标记之间，任务进度写入 STATE.md。
+> 项目：snapshot-fixture ｜ 基线：工作区快照 ｜ 状态时间：2026-12-20T07:00:00.000Z
+
+## 项目目标
+<!-- pstate:goal:start -->
+Deliver a correct login flow
+<!-- pstate:goal:end -->
+
+## 架构概览
+
+- 模块数：4 ｜ 纳入文件：6
+
+| 模块 | 文件数 | 摘要来源 | 符号数 | 摘要 |
+| --- | ---: | --- | ---: | --- |
+| \`.\` | 2 | placeholder（未探索） | 0 | 未探索，约 2 文件（未生成摘要） |
+| \`src/auth\` | 2 | harvest | 2 | Handles login and logout for users. |
+| \`src/ui\` | 1 | placeholder（未探索） | 1 | 未探索，约 1 文件（未生成摘要） |
+| \`tests\` | 1 | placeholder（未探索） | 0 | 未探索，约 1 文件（未生成摘要） |
+
+## 模块摘要
+
+### 模块 \`.\`
+- 职责：未探索，约 2 文件（未生成摘要）
+- 对外接口：（无导出符号）
+- 注意事项：待补充；init 仅采样入口点与 churn 热点模块
+<!-- symbols:  -->
+
+### 模块 \`src/auth\`
+- 职责：Handles login and logout for users.
+- 对外接口：login, logout
+- 注意事项：由注释/README 自动收割（符号覆盖 100%），未核对实现细节
+<!-- symbols: login, logout -->
+
+### 模块 \`src/ui\`
+- 职责：未探索，约 1 文件（未生成摘要）
+- 对外接口：Button
+- 注意事项：待补充；init 仅采样入口点与 churn 热点模块
+<!-- symbols: Button -->
+
+### 模块 \`tests\`
+- 职责：未探索，约 1 文件（未生成摘要）
+- 对外接口：（无导出符号）
+- 注意事项：待补充；init 仅采样入口点与 churn 热点模块
+<!-- symbols:  -->
+"
+`;
+
+exports[`deterministic snapshots (no network, no LLM, fixed clock) > PROJECT.md, STATE.md, cost bill, dry-run plan and resume brief stay stable for a fixed fixture > STATE.md 1`] = `
+"# STATE.md — 当前状态
+
+> 新鲜度：覆盖到 工作区快照（刚刚）；此后 0 个文件变化，其中 0 个涉及当前任务模块。
+
+## 当前任务
+<!-- pstate:current:start -->
+Finish login error handling
+<!-- pstate:current:end -->
+
+## 下一步
+<!-- pstate:next:start -->
+（无）
+<!-- pstate:next:end -->
+
+## 怎么算完成（验证命令）
+<!-- pstate:done:start -->
+npm test
+<!-- pstate:done:end -->
+
+## 接手
+运行 \`pstate resume\` 获取接手简报（≤300 行）；代码变化后运行 \`pstate sync\` 更新本文件与 PROJECT.md。
+"
+`;
+
+exports[`deterministic snapshots (no network, no LLM, fixed clock) > PROJECT.md, STATE.md, cost bill, dry-run plan and resume brief stay stable for a fixed fixture > dry-run plan 1`] = `
+"pstate sync --dry-run: 0 files changed, 0 modules would be rebuilt.
+Next: pstate resume"
+`;
+
+exports[`deterministic snapshots (no network, no LLM, fixed clock) > PROJECT.md, STATE.md, cost bill, dry-run plan and resume brief stay stable for a fixed fixture > init bill 1`] = `
+"pstate sync: 6 files changed, 1 modules semantically updated,
+LLM: 0 calls, ~0 tokens. Full re-read estimate: ~154 tokens. Saved ≈ 100.0%."
+`;
+
+exports[`deterministic snapshots (no network, no LLM, fixed clock) > PROJECT.md, STATE.md, cost bill, dry-run plan and resume brief stay stable for a fixed fixture > no-change sync bill 1`] = `
+"pstate sync: 0 files changed, 0 modules semantically updated,
+LLM: 0 calls, ~0 tokens. Full re-read estimate: ~154 tokens. Saved ≈ 100.0%."
+`;
+
+exports[`deterministic snapshots (no network, no LLM, fixed clock) > PROJECT.md, STATE.md, cost bill, dry-run plan and resume brief stay stable for a fixed fixture > resume --print prompt 1`] = `
+"你是接手本项目的 AI Agent。按以下顺序开始，不要重新通读整个仓库：
+
+1. 先读 \`.project-state/STATE.md\`，确认当前任务、下一步与验证命令。
+2. 读接手简报：运行 \`pstate resume\`（已运行过则直接读其输出）。
+3. 新鲜度：覆盖到 工作区快照（昨天）；此后 0 个文件变化，其中 0 个涉及当前任务模块。
+   - 基线是新鲜的，可直接按简报继续。
+4. 项目目标：Deliver a correct login flow
+5. 当前任务：Finish login error handling
+6. 下一步：（无）
+7. 完成标准（先运行它确认基线）：\`npm test\`；若未指定，先向用户确认验证命令。
+8. 只打开简报「任务相关模块」列出的文件；其余模块只查一行索引，不要全量扫描。
+9. 若简报列出「失败测试线索」，先运行验证命令复现，再按「下一步」修复。
+10. 修改代码后手动运行 \`pstate sync\`；不要修改 PROJECT.md 的自动区块，不要删除 history/。
+11. 全部完成后运行 \`pstate summarize\` 归档检查点并清理已完成事项。
+
+约束：不执行破坏性 git 操作；不把 .env / 密钥 / 凭据文件内容发送给任何模型；以小增量修改并用验证命令自证。
+"
+`;
+
+exports[`deterministic snapshots (no network, no LLM, fixed clock) > PROJECT.md, STATE.md, cost bill, dry-run plan and resume brief stay stable for a fixed fixture > resume brief 1`] = `
+"# 接手简报 — snapshot-fixture
+
+> 新鲜度：覆盖到 工作区快照（昨天）；此后 0 个文件变化，其中 0 个涉及当前任务模块。
+
+## 项目目标
+Deliver a correct login flow
+
+## 当前任务与进度
+- 当前任务：Finish login error handling
+- 下一步：（无）
+- 怎么算完成：npm test
+
+## 接手提示
+- 未提交改动：非 Git 项目，不适用；以当前工作区文件为准。
+
+## 任务相关模块（1）
+### 模块 \`src/auth\`（关键词命中：login；来源 harvest）
+- 职责：Handles login and logout for users.
+- 对外接口：login, logout
+- 注意事项：由注释/README 自动收割（符号覆盖 100%），未核对实现细节
+<!-- symbols: login, logout -->
+
+## 其他模块一行索引（3）
+- \`.\`（2 文件；placeholder）：未探索，约 2 文件（未生成摘要）
+- \`src/ui\`（1 文件；placeholder）：未探索，约 1 文件（未生成摘要）
+- \`tests\`（1 文件；placeholder）：未探索，约 1 文件（未生成摘要）
+"
+`;

@@ -1,0 +1,60 @@
+{
+  "name": "pstate",
+  "version": "0.1.0",
+  "description": "Incremental project-state sync for AI agents: pay only for what is new, not for how big the repo is.",
+  "type": "module",
+  "bin": {
+    "pstate": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "keywords": [
+    "ai-agents",
+    "context",
+    "incremental",
+    "cli",
+    "project-state",
+    "codebase-memory"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pstate-dev/pstate.git"
+  },
+  "homepage": "https://github.com/pstate-dev/pstate#readme",
+  "bugs": {
+    "url": "https://github.com/pstate-dev/pstate/issues"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "ignore": "^7.0.18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@typescript/typescript6": "^6.0.2",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
