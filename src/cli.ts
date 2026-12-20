@@ -1,5 +1,7 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline/promises';
+import { fileURLToPath } from 'node:url';
 import { Command, CommanderError } from 'commander';
 import { loadConfig } from './core/config.js';
 import { PstateError, formatError } from './core/errors.js';
@@ -9,8 +11,9 @@ import { statePaths } from './core/paths.js';
 import { buildResume } from './core/resume.js';
 import { summarizeProject } from './core/summarize.js';
 import { describeDryRun, syncProject } from './core/sync.js';
+import { startUiServer } from './core/uiServer.js';
 
-export const PSTATE_VERSION = '0.1.0';
+export const PSTATE_VERSION = '0.2.0';
 
 interface CliIO {
   stdin?: NodeJS.ReadStream;
@@ -57,6 +60,18 @@ async function askQuestions(
     rl.close();
   }
   return answers;
+}
+
+
+function findWebAssetsDir(): string | null {
+  const candidates = [
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'web'),
+    path.resolve(process.cwd(), 'dist', 'web'),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(path.join(candidate, 'index.html'))) return candidate;
+  }
+  return null;
 }
 
 export function buildProgram(io: CliIO = {}): Command {
@@ -218,6 +233,42 @@ export function buildProgram(io: CliIO = {}): Command {
       const root = cwdOf(command);
       const result = buildResume({ cwd: root });
       writeOut(io, opts.print ? result.printPrompt : result.brief);
+    });
+
+  program
+    .command('ui')
+    .description('start the local web console (127.0.0.1) for an interactive dashboard, sync, brief and history')
+    .option('--port <port>', 'port to listen on (default 4318; 0 picks a free port)')
+    .option('--no-open', 'do not open the browser automatically')
+    .action(async (opts, command) => {
+      const root = cwdOf(command);
+      let port = 4318;
+      if (opts.port !== undefined) {
+        const parsed = Number(opts.port);
+        if (!Number.isInteger(parsed) || parsed < 0 || parsed > 65535) {
+          throw new PstateError(
+            `Invalid --port value "${opts.port}".`,
+            'Pass an integer between 0 and 65535, e.g. --port 4318.',
+          );
+        }
+        port = parsed;
+      }
+      const assetsDir = findWebAssetsDir();
+      if (!assetsDir) {
+        throw new PstateError(
+          'Web UI assets are missing.',
+          'Run `npm run build` in the pstate source repo (or reinstall the package), then retry `pstate ui`.',
+        );
+      }
+      const ui = await startUiServer({
+        root,
+        assetsDir,
+        port,
+        openBrowser: opts.open !== false,
+      });
+      writeOut(io, `pstate ui: ${ui.url}`);
+      writeOut(io, `Project: ${root}`);
+      writeOut(io, 'Local only (127.0.0.1). Press Ctrl+C to stop.');
     });
 
   return program;

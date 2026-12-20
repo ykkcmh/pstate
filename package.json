@@ -1,7 +1,7 @@
 {
   "name": "pstate",
-  "version": "0.1.0",
-  "description": "Incremental project-state sync for AI agents: pay only for what is new, not for how big the repo is.",
+  "version": "0.2.0",
+  "description": "Incremental project-state sync for AI agents with a local web console: pay for what is new, not for repo size.",
   "type": "module",
   "bin": {
     "pstate": "dist/cli.js"
@@ -22,11 +22,12 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsup",
-    "typecheck": "tsc --noEmit",
+    "build": "tsup && vite build --config web/vite.config.ts",
+    "typecheck": "tsc --noEmit && tsc -p web/tsconfig.json --noEmit",
     "test": "npm run build && vitest run",
     "test:watch": "vitest",
-    "prepublishOnly": "npm run typecheck && npm test"
+    "prepublishOnly": "npm run typecheck && npm test",
+    "dev:web": "vite --config web/vite.config.ts"
   },
   "keywords": [
     "ai-agents",
@@ -34,7 +35,9 @@
     "incremental",
     "cli",
     "project-state",
-    "codebase-memory"
+    "codebase-memory",
+    "web-ui",
+    "dashboard"
   ],
   "author": "",
   "license": "MIT",
@@ -52,9 +55,15 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@typescript/typescript6": "^6.0.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   }
 }

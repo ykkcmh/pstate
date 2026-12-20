@@ -21,3 +21,4 @@ export * from './core/summarize.js';
 export * from './core/resume.js';
 export * from './extractors/index.js';
 export { runCli, buildProgram, PSTATE_VERSION } from './cli.js';
+export * from './core/uiServer.js';

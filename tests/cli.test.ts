@@ -124,7 +124,7 @@ describe('CLI: init / sync / resume / summarize end-to-end (no network, no real 
   it('supports --version and --help without side effects', () => {
     const version = runCliProcess(process.cwd(), ['--version']);
     expect(version.status).toBe(0);
-    expect(version.stdout.trim()).toBe('0.1.0');
+    expect(version.stdout.trim()).toBe('0.2.0');
     const help = runCliProcess(process.cwd(), ['--help']);
     expect(help.status).toBe(0);
     expect(help.stdout).toContain('Usage: pstate');
